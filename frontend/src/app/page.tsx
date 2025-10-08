@@ -5,11 +5,14 @@ import { searchMovies, addFavorites, getFavorites } from "./services/api";
 import Link from "next/link";
 
 export default function Home() {
-
+  // Track search input
   const [query, setQuery] = useState<string>('');
+
+  // Reference for infinite scroll detection
   const loadMoreRef = useRef(null);
   const queryClient = useQueryClient();
 
+  // Fetch movies with pagination
   const { data, isLoading, error, fetchNextPage, hasNextPage } = useInfiniteQuery({
     queryKey: ['movies', query],
     queryFn: ({ pageParam = 1 }) => searchMovies(query, pageParam),
@@ -21,11 +24,13 @@ export default function Home() {
     enabled: !!query
   })
 
+  // Fetch favorites list
   const { data: favorites } = useQuery({
     queryKey: ['favorites'],
     queryFn: getFavorites,
   });
 
+  // Add to favorites mutation
   const addMutation = useMutation({
     mutationFn: addFavorites,
     onSuccess: () => {
@@ -37,6 +42,7 @@ export default function Home() {
     return favorites?.some(fav => fav.imdbID === imdbID);
   };
 
+  // Infinite scroll - load more when user reaches bottom
   useEffect(() => {
     if (!hasNextPage) return;
 

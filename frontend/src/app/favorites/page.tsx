@@ -4,11 +4,13 @@ import { getFavorites, deleteFavorites } from "../services/api";
 import Link from "next/link";
 
 export default function Favorites() {
+    // Fetch favorites list
     const { data: favorites, isLoading, refetch } = useQuery({
         queryKey: ['favorites'],
         queryFn: getFavorites,
     });
 
+    // Delete favorite mutation
     const deleteMutation = useMutation({
         mutationFn: deleteFavorites,
         onSuccess: () => {
