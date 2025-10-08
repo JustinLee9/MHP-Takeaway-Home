@@ -1,18 +1,18 @@
 import { Body, Controller, Delete, Get, Param, Post, Query } from '@nestjs/common';
-import { MoviesService } from './movies.service';
+import { MoviesService , type Movie } from './movies.service';
 
 @Controller('movies')
 export class MoviesController {
     constructor(private moviesService: MoviesService) { }
 
     @Get('search')
-    SearchMovies(@Query('q') query: string) {
-        return this.moviesService.searchMovies(query)
+    searchMovies(@Query('q') query: string, @Query('page') page: string = '1') {
+        return this.moviesService.searchMovies(query, parseInt(page))
     }
 
     @Post('favorites')
-    addFavorite(@Body('imdbID') imdbID: string) {
-        return this.moviesService.addFavorites(imdbID);
+    addFavorite(@Body() movie: Movie) {
+        return this.moviesService.addFavorites(movie);
     }
 
     @Delete('favorites/:imdbID')
